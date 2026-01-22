@@ -1,0 +1,252 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma Carta Para Você</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #2b0f14, #1a0a0d, #121212);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+    overflow: hidden;
+}
+
+/* Fundo com partículas suaves */
+.particulas {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background-image: radial-gradient(circle, rgba(255,182,193,0.15) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: mover 60s linear infinite;
+}
+
+@keyframes mover {
+    from { background-position: 0 0; }
+    to { background-position: 200px 400px; }
+}
+
+/* Envelope */
+.envelope {
+    position: relative;
+    width: 90%;
+    max-width: 380px;
+    height: 260px;
+    background: #2a2a2a;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    cursor: pointer;
+    transition: transform 1s;
+}
+
+.envelope.aberto {
+    transform: translateY(60px);
+}
+
+/* Tampa */
+.tampa {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 50%;
+    background: #1f1f1f;
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    transform-origin: top;
+    transition: transform 1s;
+    z-index: 2;
+}
+
+.envelope.aberto .tampa {
+    transform: rotateX(180deg);
+}
+
+/* Coração */
+.coracao {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 46px;
+    color: #e63946;
+    animation: latir 1.5s infinite;
+    z-index: 3;
+    transition: all 0.8s ease;
+}
+
+/* Quando abre, o coração sobe e sai da tela */
+.envelope.aberto .coracao {
+    transform: translate(-50%, -200%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes latir {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.2); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Carta */
+.carta {
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    width: 90%;
+    height: 0;
+    background: #121212;
+    color: #f2f2f2;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: height 1s;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+}
+
+.envelope.aberto .carta {
+    height: 260px;
+}
+
+/* Conteúdo da carta */
+.conteudo {
+    padding: 25px 20px;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.envelope.aberto .conteudo {
+    opacity: 1;
+}
+
+.titulo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Texto rolável */
+.texto {
+    max-height: 170px;
+    overflow-y: auto;
+    padding-right: 5px;
+    line-height: 1.7;
+    color: #eaeaea;
+    font-size: 16px;
+}
+
+/* Scroll bonito */
+.texto::-webkit-scrollbar {
+    width: 6px;
+}
+
+.texto::-webkit-scrollbar-thumb {
+    background: #8b1e2d;
+    border-radius: 10px;
+}
+
+.dica {
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+    margin-top: 10px;
+}
+
+/* Responsivo */
+@media (max-width: 480px) {
+    .envelope {
+        height: 240px;
+    }
+
+    .envelope.aberto .carta {
+        height: 280px;
+    }
+
+    .texto {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="particulas"></div>
+
+<div class="envelope" id="envelope">
+    <div class="tampa"></div>
+    <div class="coracao">❤️</div>
+
+    <div class="carta">
+        <div class="conteudo">
+            <div class="titulo">Para você, com todo meu carinho</div>
+
+            <div class="texto">
+                <p>
+                No escribo esta carta para decir muchas cosas.  
+                La escribo para decir una sola, pero verdadera.  
+                <br><br>
+                Me importas.  
+                <br><br>
+                Me importas cuando sonríes.  
+                Me importas cuando estás en silencio.  
+                Me importas incluso en los días en que dudas de ti.  
+                <br><br>
+                No sé qué traerá el futuro,  
+                pero sí sé algo simple:  
+                conocerte ha sido una de las cosas más bonitas  
+                que me ha regalado la vida.  
+                <br><br>
+                No necesito promesas.  
+                No necesito palabras grandes.  
+                Solo quería que supieras esto:  
+                <br><br>
+                Hay alguien que te piensa con cariño,  
+                que te desea paz,  
+                y que sonríe cada vez que recuerda tu nombre.  
+                <br><br>
+                Con afecto sincero. 🤍  
+                </p>
+            </div>
+
+            <div class="dica">Arraste para cima para ler com calma ⬆️</div>
+        </div>
+    </div>
+</div>
+
+<audio id="som" preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9e0b8f5f8c.mp3?filename=soft-piano-ambient-110397.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let aberto = false;
+
+const envelope = document.getElementById("envelope");
+const audio = document.getElementById("som");
+
+envelope.addEventListener("click", () => {
+    aberto = !aberto;
+    envelope.classList.toggle("aberto");
+
+    if (aberto) {
+        audio.volume = 0.3;
+        audio.play();
+    } else {
+        audio.pause();
+        audio.currentTime = 0;
+    }
+});
+</script>
+
+</body>
+</html>
